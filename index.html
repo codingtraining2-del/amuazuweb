@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AMUAZU HTML Learning Academy</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+}
+
+/* LOGIN PAGE */
+
+#loginPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background-image:url("https://images.unsplash.com/photo-1498050108023-c5249f4df085");
+background-size:cover;
+}
+
+.loginBox{
+background:rgba(0,0,0,0.8);
+padding:40px;
+border-radius:12px;
+box-shadow:0 0 30px rgba(0,0,0,0.6);
+text-align:center;
+animation:fade 1s;
+}
+
+input{
+padding:10px;
+margin:10px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#38bdf8;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#0284c7;
+}
+
+/* MAIN SITE */
+
+#site{
+display:none;
+}
+
+/* HERO */
+
+.hero{
+height:40vh;
+background-image:url("https://images.unsplash.com/photo-1555066931-4365d14bab8c");
+background-size:cover;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+font-weight:bold;
+}
+
+/* PROGRESS */
+
+.progress{
+width:80%;
+height:25px;
+background:#111;
+margin:30px auto;
+border-radius:20px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#22c55e,#38bdf8);
+text-align:center;
+line-height:25px;
+transition:1s;
+}
+
+/* MENU */
+
+.menu{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+padding:20px;
+}
+
+/* CARD */
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:10px;
+}
+
+code{
+background:black;
+display:block;
+padding:10px;
+margin:10px 0;
+color:#22c55e;
+}
+
+/* CERTIFICATE */
+
+#certificate{
+display:none;
+text-align:center;
+padding:40px;
+}
+
+.certBox{
+background:white;
+color:black;
+padding:40px;
+border-radius:10px;
+max-width:700px;
+margin:auto;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+</style>
+
+<script>
+
+let completed = new Set()
+
+let lessons = {
+
+1:`<h2>Day 1 – Basic HTML Structure</h2>
+
+<code>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;My Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Hello&lt;/h1&gt;
+&lt;p&gt;Welcome&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code>
+
+<p>The &lt;body&gt; tag contains visible webpage content.</p>
+
+
+<h3>Quiz</h3>
+<p>Which tag contains visible content?</p>
+
+<button onclick="quiz('body')">&lt;body&gt;</button>
+<button onclick="quiz('head')">&lt;head&gt;</button>
+<button onclick="quiz('title')">&lt;title&gt;</button>`,
+
+2:`<h2>Day 2 – Headings</h2>
+
+<code>
+&lt;h1&gt;Heading&lt;/h1&gt;
+&lt;h2&gt;Heading&lt;/h2&gt;
+&lt;h3&gt;Heading&lt;/h3&gt;
+</code>
+
+<h3>Quiz</h3>
+<p>Which is the biggest heading?</p>
+
+<button onclick="quiz('h1')">&lt;h1&gt;</button>
+<button onclick="quiz('h3')">&lt;h3&gt;</button>
+<button onclick="quiz('h6')">&lt;h6&gt;</button>`,
+
+3:`<h2>Day 3 – Paragraph</h2>
+
+<code>
+&lt;p&gt;This is a paragraph&lt;/p&gt;
+</code>
+
+<h3>Quiz</h3>
+
+<button onclick="quiz('p')">&lt;p&gt;</button>
+<button onclick="quiz('div')">&lt;div&gt;</button>
+<button onclick="quiz('span')">&lt;span&gt;</button>`,
+
+4:`<h2>Day 4 – Line Break</h2>
+
+<code>
+Hello&lt;br&gt;World
+</code>
+
+<button onclick="quiz('br')">&lt;br&gt;</button>
+<button onclick="quiz('hr')">&lt;hr&gt;</button>
+<button onclick="quiz('p')">&lt;p&gt;</button>`,
+
+5:`<h2>Day 5 – Bold</h2>
+
+<code>
+&lt;b&gt;Bold Text&lt;/b&gt;
+</code>`,
+
+6:`<h2>Day 6 – Unordered List</h2>
+
+<code>
+&lt;ul&gt;
+&lt;li&gt;Rice&lt;/li&gt;
+&lt;li&gt;Bread&lt;/li&gt;
+&lt;li&gt;Egg&lt;/li&gt;
+&lt;/ul&gt;
+</code>`,
+
+7:`<h2>Day 7 – Ordered List</h2>
+
+<code>
+&lt;ol&gt;
+&lt;li&gt;Wake up&lt;/li&gt;
+&lt;li&gt;Eat&lt;/li&gt;
+&lt;/ol&gt;
+</code>`,
+
+8:`<h2>Day 8 – Link</h2>
+
+<code>
+&lt;a href="https://google.com"&gt;Google&lt;/a&gt;
+</code>`,
+
+9:`<h2>Day 9 – Image</h2>
+
+<code>
+&lt;img src="photo.jpg" width="200"&gt;
+</code>`,
+
+10:`<h2>Day 10 – Div</h2>
+
+<code>
+&lt;div&gt;Content&lt;/div&gt;
+</code>`,
+
+11:`<h2>Day 11 – Span</h2>
+
+<code>
+&lt;span&gt;Text&lt;/span&gt;
+</code>`,
+
+12:`<h2>Day 12 – Button</h2>
+
+<code>
+&lt;button&gt;Click&lt;/button&gt;
+</code>`,
+
+13:`<h2>Day 13 – Input</h2>
+
+<code>
+&lt;input type="text"&gt;
+</code>`,
+
+14:`<h2>Day 14 – Password</h2>
+
+<code>
+&lt;input type="password"&gt;
+</code>`,
+
+15:`<h2>Day 15 – Form</h2>
+
+<code>
+&lt;form&gt;
+&lt;input&gt;
+&lt;/form&gt;
+</code>`,
+
+16:`<h2>Day 16 – Table</h2>
+
+<code>
+&lt;table&gt;
+&lt;tr&gt;
+&lt;td&gt;Data&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/table&gt;
+</code>`,
+
+17:`<h2>Day 17 – Textarea</h2>
+
+<code>
+&lt;textarea&gt;&lt;/textarea&gt;
+</code>`,
+
+18:`<h2>Day 18 – Select</h2>
+
+<code>
+&lt;select&gt;
+&lt;option&gt;HTML&lt;/option&gt;
+&lt;/select&gt;
+</code>`
+}
+
+function login(){
+
+let user=document.getElementById("user").value
+let pass=document.getElementById("pass").value
+
+if(user=="amuazu" && pass=="53683322"){
+
+document.getElementById("loginPage").style.display="none"
+document.getElementById("site").style.display="block"
+
+}else{
+
+alert("Wrong login")
+
+}
+
+}
+
+function lesson(n){
+
+completed.add(n)
+
+let progress=(completed.size/18)*100
+
+document.getElementById("bar").style.width=progress+"%"
+document.getElementById("bar").innerHTML=Math.round(progress)+"%"
+
+document.getElementById("content").innerHTML=lessons[n]
+
+}
+
+function quiz(answer){
+
+alert("Answer selected: "+answer)
+
+if(completed.size==18){
+
+document.getElementById("certificate").style.display="block"
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div id="loginPage">
+
+<div class="loginBox">
+
+<h2>amuazu website Login</h2>
+
+<input id="user" placeholder="Username"><br>
+<input id="pass" type="password" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+</div>
+
+</div>
+
+<div id="site">
+
+<div class="hero">
+Muazu HTML Learning Academy
+</div>
+
+<div class="progress">
+<div id="bar" class="bar">0%</div>
+</div>
+
+<div class="menu">
+
+<button onclick="lesson(1)">1</button>
+<button onclick="lesson(2)">2</button>
+<button onclick="lesson(3)">3</button>
+<button onclick="lesson(4)">4</button>
+<button onclick="lesson(5)">5</button>
+<button onclick="lesson(6)">6</button>
+<button onclick="lesson(7)">7</button>
+<button onclick="lesson(8)">8</button>
+<button onclick="lesson(9)">9</button>
+<button onclick="lesson(10)">10</button>
+<button onclick="lesson(11)">11</button>
+<button onclick="lesson(12)">12</button>
+<button onclick="lesson(13)">13</button>
+<button onclick="lesson(14)">14</button>
+<button onclick="lesson(15)">15</button>
+<button onclick="lesson(16)">16</button>
+<button onclick="lesson(17)">17</button>
+<button onclick="lesson(18)">18</button>
+
+</div>
+
+<div class="container">
+<div id="content" class="card">
+<h2>Welcome</h2>
+<p>Select a lesson to start learning HTML.</p>
+</div>
+</div>
+
+</div>
+
+<div id="certificate">
+
+<div class="certBox">
+
+<h1>Certificate of Completion</h1>
+
+<p>This certificate is awarded to</p>
+
+<h2>amuazu</h2>
+
+<p>For completing the HTML course</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
